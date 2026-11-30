@@ -1,0 +1,25 @@
+{
+  "name": "profile-signal",
+  "version": "1.1.2",
+  "description": "A local-first Chrome side panel for Upwork keyword research, profile comparison, and optional Gemini drafting.",
+  "author": "Ahmar765",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ahmar765/profile-signal.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Ahmar765/profile-signal/issues"
+  },
+  "homepage": "https://github.com/Ahmar765/profile-signal#readme",
+  "engines": { "node": ">=22" },
+  "keywords": ["chrome-extension", "upwork", "keyword-research", "gemini", "manifest-v3", "side-panel"],
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node tests/browser.mjs",
+    "check": "node scripts/check.mjs",
+    "package": "node scripts/package.mjs"
+  },
+  "devDependencies": { "playwright": "1.60.0" }
+}

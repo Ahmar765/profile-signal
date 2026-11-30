@@ -1,0 +1,24 @@
+# Dependencies and generated output
+node_modules/
+artifacts/
+coverage/
+playwright-report/
+test-results/
+
+# Credentials, extension signing keys, and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crx
+.npmrc
+
+# Editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

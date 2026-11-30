@@ -1,0 +1,32 @@
+name: Bug report
+description: Report a reproducible problem with Profile Signal.
+title: 'Bug: '
+body:
+  - type: markdown
+    attributes:
+      value: 'Do not include API keys, cookies, browser profiles, or real talent records. Use fictional examples. For vulnerabilities, follow SECURITY.md.'
+  - type: input
+    id: version
+    attributes:
+      label: Extension and Chrome versions
+      placeholder: Profile Signal 1.1.2, Chrome 131, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include whether the issue occurs with the fictional demo.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Sanitized diagnostics
+      description: For collection errors, use Copy scan details. Remove any personal information before posting.

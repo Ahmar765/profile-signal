@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Profile Signal</title><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="scan.css"></head>
+<body>
+  <header class="masthead"><span class="brandmark" aria-hidden="true">s.</span><div><h1>Profile Signal</h1><p>Keyword research for Upwork</p></div><span class="local-label">LOCAL FIRST</span></header>
+  <nav aria-label="Workspace"><button class="tab active" data-view="research" aria-pressed="true">Research</button><button class="tab" data-view="profile" aria-pressed="false">My profile</button><button class="tab" data-view="gemini" aria-pressed="false">Gemini <span class="optional">optional</span></button></nav>
+  <div id="status" role="status" aria-live="polite" hidden></div>
+  <main>
+    <section id="view-research" aria-label="Keyword research">
+      <div class="section-heading"><span class="eyebrow">01 / YOUR RESEARCH SAMPLE</span><button id="reset" class="text-button">New sample</button></div>
+      <div class="sample-heading"><h2>Find the words<br>your market uses.</h2><div class="sample-count"><strong id="count">0</strong><span>/ 50 profiles</span></div></div>
+      <progress id="progress" max="50" value="0" aria-label="Collected profiles"></progress>
+      <p id="context" class="muted">Start with one service and one talent search.</p>
+      <div class="access-panel"><p id="access-status" class="help">Checking Chrome permission for Upwork tab control…</p><button id="upwork-access" class="secondary full">Enable Upwork tab control</button><p class="help">Allows reading and clicking on www.upwork.com. Access to other websites is not requested by this control.</p></div>
+      <button id="scan-start" class="primary full">Scan up to 50 across pages <span aria-hidden="true">↗</span></button>
+      <div id="scan-progress" class="scan-progress"><strong id="scan-state">Ready</strong><p id="scan-status" role="status" aria-live="polite">Open talent search and start a scan.</p><button id="scan-stop" class="secondary full" hidden>Stop scan</button><button id="scan-details" class="text-button" hidden>Copy scan details</button></div>
+      <button id="capture" class="secondary full">Collect this page only</button>
+      <p class="help">Open Upwork → search Talent → scan. The extension reads this tab and follows its visible Next button until it has 50 unique profiles or reaches the last page. Keep this tab and Chrome window active.</p>
+      <details class="notice"><summary>Collection notes · information only</summary><p>This notice does not disable collection. The scan status and any stop reason appear above.</p><p>Upwork warns that extensions collecting page data may cause account restrictions. Automated pagination also carries that risk. Use only data you are authorized to process. This tool does not establish a compliant API integration.</p><p>Only loaded, rendered card text is read. Snippets may be truncated. Search results are personalized and may include sponsored results; this is not a verified ranking of the top 50 talents.</p><a href="https://support.upwork.com/hc/en-us/articles/43342677368467-Use-bots-and-other-automation-properly" target="_blank" rel="noreferrer">Read Upwork’s automation guidance ↗</a></details>
+      <div class="toolbar"><button id="demo" class="text-button">Try fictional demo</button><label class="file-button" for="import-file">Import JSON</label><input id="import-file" type="file" accept=".json,application/json" class="sr-only"><button id="export-json" class="text-button">Export sample</button></div>
+      <div class="divider"></div>
+      <div class="section-heading"><div><span class="eyebrow">02 / KEYWORD SIGNALS</span><h2 class="small-heading">Frequency, with evidence.</h2></div><button id="export-csv" class="text-button">CSV ↓</button></div>
+      <p class="help">Profiles = unique sampled profiles containing a term. Repeating a word does not increase this count. English phrases and common tool aliases are normalized.</p>
+      <div class="filters"><input id="filter" type="search" placeholder="Filter keywords…" aria-label="Filter keywords"><select id="field" aria-label="Keyword source"><option value="all">All fields</option><option value="title">Titles</option><option value="skills">Skill tags</option><option value="overview">Snippets</option><option value="gap">Missing from my copy</option></select></div>
+      <div class="section-heading"><label class="checkbox"><input id="phrases" type="checkbox"> Phrases only</label><button id="restore" class="text-button" hidden>Restore hidden terms</button></div>
+      <div id="empty" class="empty"><span class="empty-symbol" aria-hidden="true">≋</span><h3>Your sample starts here.</h3><p>Collect talent cards, import your research, or try the fictional demo. No API key needed.</p></div>
+      <div id="results" hidden><p id="result-summary" class="help"></p><div class="table-wrap"><table><thead><tr><th scope="col">Keyword</th><th scope="col">Profiles</th><th scope="col">Where</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="keywords"></tbody></table></div><button id="more" class="secondary full" hidden>Show more keywords</button></div>
+      <details id="sample-details" class="sample-details"><summary>Inspect collected profiles</summary><div id="profiles"></div></details>
+    </section>
+
+    <section id="view-profile" aria-label="Profile optimizer" hidden>
+      <span class="eyebrow">YOUR POSITIONING</span><h2>Turn signals into<br>a clear profile.</h2><p class="muted">Tell us what you actually deliver. Use recurring keywords only when they match your skills.</p>
+      <form id="profile-form">
+        <label for="niche">Service / niche <span class="required">required</span></label><input id="niche" name="niche" maxlength="70" placeholder="e.g. AI Automation Developer" required>
+        <label for="audience">Who do you help?</label><input id="audience" name="audience" maxlength="1000" placeholder="e.g. Operations teams at small businesses">
+        <label for="skills">Your confirmed skills <span class="required">required</span></label><textarea id="skills" name="skills" rows="3" maxlength="1000" placeholder="n8n, Python, API Integration" required></textarea><p class="help">Separate skills with commas. Suggestions must match skills you can deliver.</p>
+        <label for="title">Current profile title <span id="title-count" class="muted">0 / 70</span></label><input id="title" name="title" maxlength="300" placeholder="Paste your current title">
+        <label for="overview">Current overview</label><textarea id="overview" name="overview" rows="6" maxlength="10000" placeholder="Paste your current profile description"></textarea>
+        <label for="proof">Verified experience / proof</label><textarea id="proof" name="proof" rows="3" maxlength="10000" placeholder="Specific projects, deliverables or results you can substantiate"></textarea>
+        <button type="submit" class="primary full">Save profile & compare</button><p id="unsaved" class="help" hidden>Unsaved changes. Save before drafting.</p>
+      </form>
+      <div class="divider"></div><span class="eyebrow">KEYWORD COVERAGE</span><div id="coverage" class="coverage">Add your skills and a research sample to compare.</div><div id="gaps"></div>
+      <div class="draft-actions"><button id="local-draft" class="secondary">Make local starter</button><button id="ai-draft" class="primary">Draft with Gemini ↗</button></div>
+      <p class="help">Gemini sends your saved profile details and aggregate keyword counts to Google. No talent names, profile links, or individual snippets are sent. API usage may incur charges.</p>
+      <div id="draft" hidden><div class="divider"></div><span id="draft-engine" class="eyebrow"></span><h2 class="small-heading">Your working draft</h2><p class="help">Review every claim and edit for your voice before publishing.</p><div id="draft-titles"></div><h3>Overview</h3><div id="draft-overview" class="draft-copy"></div><button id="copy-overview" class="secondary">Copy overview</button><h3>Placement notes</h3><ul id="draft-notes"></ul></div>
+    </section>
+
+    <section id="view-gemini" aria-label="Gemini settings" hidden>
+      <span class="eyebrow">OPTIONAL WRITING ASSISTANT</span><h2>Research locally.<br>Draft with Gemini.</h2><p class="muted">Your API key stays in extension session memory. It is cleared when Chrome restarts or the extension reloads.</p>
+      <form id="gemini-form"><label for="api-key">Gemini API key</label><input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste key here" maxlength="300"><p id="key-status" class="help">No key saved.</p><label for="model">Model ID</label><input id="model" value="gemini-3.8-flash" maxlength="107" spellcheck="false"><p class="help">Use a model available to your API key that supports structured JSON output. You can change this as Google updates its models.</p><button type="submit" class="primary full">Enable Gemini & save settings</button></form>
+      <button id="forget-key" class="text-button">Forget API key</button><p><a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Get a key from Google AI Studio ↗</a></p>
+      <div class="divider"></div><h3>Your data, your control.</h3><p class="help">Research and profile drafts stay in this Chrome profile unless you export them or explicitly generate with Gemini. Nothing is sent in the background. A key in a browser extension is suitable for your personal installation; a public product should use an authenticated backend.</p><button id="delete-all" class="danger">Delete all local data & key</button>
+    </section>
+  </main>
+  <footer>Independent tool. Not affiliated with Upwork or Google.<br>Keyword frequency does not guarantee rankings or invites.</footer>
+  <dialog id="confirm-dialog"><form method="dialog"><h2 id="confirm-title">Start a new sample?</h2><p id="confirm-message">This clears your sample and draft. Your profile inputs stay saved.</p><div class="draft-actions"><button value="cancel" class="secondary">Cancel</button><button value="confirm" class="primary">Confirm</button></div></form></dialog>
+  <script type="module" src="panel.js"></script>
+</body></html>

@@ -1,0 +1,7 @@
+.access-panel { border-top:1px solid var(--line); margin:16px 0 8px; padding-top:4px; }
+.scan-progress { padding:12px; margin:8px 0; background:var(--soft); border-left:3px solid var(--accent); font-size:12px; }
+.scan-progress p { margin:0; overflow-wrap:anywhere; }
+.scan-progress .full { margin-bottom:0; }
+.scan-progress strong { display:block; margin-bottom:4px; }
+.scan-progress[data-status="stopped"] { border-color:var(--danger); background:#fff0ec; }
+.scan-progress[data-status="stopped"] strong { color:var(--danger); }
